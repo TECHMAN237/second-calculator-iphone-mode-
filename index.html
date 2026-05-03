@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>  
+    <meta charset="UTF-8" />
+    <title>title</title>
+</head>
+<Style>
+        .operator-btn:hover{
+background-color: orange;
+        }
+ .operator-btn{
+    background-color: rgba(237, 119, 9, 0.941);
+
+ }
+    button:hover{
+        background-color: rgb(4, 4, 4);
+    } 
+    button:active{
+        background-color: aqua;
+    }
+    #display{
+        width: 91.5%;
+        height: 50px;
+        padding: 20px;
+        border-radius: 16px;
+        font-size: 5rem;
+        text-align: right;
+        background-color: rgba(0, 0, 0, 0.942);
+        color: white;
+    }
+   #calculator{
+    font-family: arial,sans-serif;
+    border-radius: 20px;
+    max-width: 450px;
+    background-color: rgb(3, 3, 3);
+    background-image: url(159.jpg);
+    margin-left: 35%;
+   } 
+    #keys{
+     display: grid;   
+     grid-template-columns: repeat(4,1fr);
+     padding: 20px;
+     padding-right: 70%;
+     gap: 5px;
+     background-color: rgb(23, 21, 21);
+     
+    }
+button{
+    width: 100px; 
+    height: 100px;
+    border-radius: 50%;
+    background-color: rgba(50, 45, 45, 0.681);
+    color: rgb(250, 247, 247);
+    font-size: 3rem;
+    font-weight: bold;
+    cursor: pointer; 
+
+}
+</Style>
+<body>
+   
+    <div id="calculator">
+        <input type="text" id="display" readonly>
+        <div id="keys">
+            <button onclick="appendToDisplay('+')" class="operator-btn">+</button>
+            <button onclick="appendToDisplay('9')">9</button>
+            <button onclick="appendToDisplay('8')">8</button>
+            <button onclick="appendToDisplay('7')">7</button>
+            <button onclick="appendToDisplay('-')"  class="operator-btn">-</button>
+            <button onclick="appendToDisplay('6')">6</button>
+            <button onclick="appendToDisplay('5')">5</button>
+            <button onclick="appendToDisplay('4')">4</button>
+            <button onclick="appendToDisplay('*')"  class="operator-btn">*</button>
+            <button onclick="appendToDisplay('1')">1</button>
+            <button onclick="appendToDisplay('2')">2</button>
+            <button onclick="appendToDisplay('3')">3</button>
+            <button onclick="appendToDisplay('/')"  class="operator-btn">/</button>
+            <button onclick="appendToDisplay('0')">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="clearDisplay()"  class="operator-btn">C</button>   
+        </div>
+    </div>     
+    <script src="script.js"></script>
+    <script>
+        const display = document.getElementById("display");
+
+function appendToDisplay(input){
+display.value += input;  
+}  
+function clearDisplay(){
+    display.value="";
+}  
+
+function calculate(){
+try{
+display.value = eval(display.value);
+}
+catch(error){
+    display.value = "Error"
+ }
+}
+
+    </script>
+</body>
+</html>
